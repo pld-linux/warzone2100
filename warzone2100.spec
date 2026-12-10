@@ -80,6 +80,7 @@ Pliki danych Warzone 2100.
 %patch -P1 -p1
 
 %build
+export CPPFLAGS="%{rpmcppflags} -DNDEBUG"
 %cmake -B build \
 	-DBUILD_SHARED_LIBS=OFF \
 	-DCMAKE_INSTALL_DOCDIR=%{_docdir}/%{name}-%{version} \
