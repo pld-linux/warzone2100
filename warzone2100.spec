@@ -11,6 +11,7 @@ Source0:	https://downloads.sourceforge.net/warzone2100/releases/%{version}/%{nam
 Source1:	https://downloads.sourceforge.net/project/warzone2100/warzone2100/Videos/high-quality-en/sequences.wz
 # Source1-md5:	9a1ee8e8e054a0ad5ef5efb63e361bcc
 Patch0:		x32.patch
+Patch1:		vulkan.patch
 URL:		https://www.wz2100.net/
 BuildRequires:	OpenAL-devel >= 0.0.8-4
 BuildRequires:	SDL-devel >= 1.2
@@ -76,6 +77,7 @@ Pliki danych Warzone 2100.
 %prep
 %setup -q -n %{name}
 %patch -P0 -p1
+%patch -P1 -p1
 
 %build
 %cmake -B build \
