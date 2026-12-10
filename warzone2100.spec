@@ -80,7 +80,8 @@ Pliki danych Warzone 2100.
 %build
 %cmake -B build \
 	-DBUILD_SHARED_LIBS=OFF \
-	-DCMAKE_INSTALL_DOCDIR=%{_docdir}/%{name}-%{version}
+	-DCMAKE_INSTALL_DOCDIR=%{_docdir}/%{name}-%{version} \
+	-DWZ_ENABLE_WARNINGS_AS_ERRORS:BOOL=OFF
 
 %{__make} -C build
 
@@ -89,7 +90,7 @@ rm -rf $RPM_BUILD_ROOT
 install -d $RPM_BUILD_ROOT%{_pixmapsdir}
 
 %{__make} -C build install \
-        DESTDIR=$RPM_BUILD_ROOT
+	DESTDIR=$RPM_BUILD_ROOT
 
 cp -p %{SOURCE1} $RPM_BUILD_ROOT%{_datadir}/%{name}
 
